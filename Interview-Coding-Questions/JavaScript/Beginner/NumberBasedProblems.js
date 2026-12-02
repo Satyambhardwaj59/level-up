@@ -60,8 +60,53 @@ const checkNumber = (num) => num % 2 === 0;
 // with build in method
 
 const largestNum = (a, b, c) => {
-    let largest = Math.max(a, b, c);
+    const largest = Math.max(a, b, c);
     return `${largest} is largest number`
 }
 
-console.log(largestNum(9, 7, 6))
+// console.log(largestNum(9, 7, 6))
+
+
+//! 3. Find the smallest of three numbers.
+
+// without buildin methodes
+
+const smallestNum = (a, b, c) => {
+    if (a <= b && a <= c) {
+        return `${a} is smallest`;
+    } else if (b <= a && b <= c) {
+        return `${b} is smallest`;
+    } else {
+        return `${c} is smallest`;
+    }
+}
+
+
+// with build in methodes
+
+const smallest = (a, b, c) => {
+    const small = Math.min(a, b, c);
+
+    return `${small} is smallest number`
+}
+
+// console.log(smallest(22, 7, 21));
+
+
+
+//! 4. Check whether a number is positive, negative or zero.
+
+const checkNum = (num) => {
+    if (num > 0) {
+        return `${num} is positive`;
+    } else if (num === 0) {
+        return `${num} is zero`;
+    } else {
+        return `${num} is negative`;
+    }
+}
+
+console.log(checkNum(8))
+console.log(checkNum(-9))
+console.log(checkNum(0))
+console.log(checkNum(0.5))
