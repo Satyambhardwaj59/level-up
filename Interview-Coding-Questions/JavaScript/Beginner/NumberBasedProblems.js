@@ -106,7 +106,30 @@ const checkNum = (num) => {
     }
 }
 
-console.log(checkNum(8))
-console.log(checkNum(-9))
-console.log(checkNum(0))
-console.log(checkNum(0.5))
+// console.log(checkNum(8))
+// console.log(checkNum(-9))
+// console.log(checkNum(0))
+// console.log(checkNum(0.5))
+
+
+//!  5. Swap two numbers without using a third variable.
+
+// with array destructuring 
+
+// const swap = (a , b) => {
+//     [a, b] = [b, a];
+
+//     return `a is ${a} and b is ${b}`
+// }
+
+// with arthmatic 
+
+const swap = (a , b) => {
+    a = a + b;
+    b = a - b;
+    a = a - b;
+
+    return `a is ${a} and b is ${b}`
+}
+
+console.log(swap(22, 14));
