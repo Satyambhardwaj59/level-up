@@ -132,4 +132,63 @@ const swap = (a , b) => {
     return `a is ${a} and b is ${b}`
 }
 
-console.log(swap(22, 14));
+// console.log(swap(22, 14));
+
+
+//! 6. Find the factorial of a number.
+
+const factorial = (num) => {
+
+      if (!Number.isInteger(num) || num < 0) {
+        return "Invalid input";
+    }
+
+    let result = 1
+
+    for (let i = 1 ; i <= num; i++) {
+       result *= i;
+    }
+
+    return result
+}
+
+// console.log(factorial(-6));
+
+
+//! 7. Print the multiplication table of a number.
+
+const multipTable = (num) => {
+     if (!Number.isInteger(num) || num <= 0) {
+        console.log("Invalid input");
+        return;
+    }
+
+    for(let i = 1; i <= 10; i++){
+        console.log(`${num} X ${i} = ${num * i}`);
+    }
+}
+
+// multipTable(0);
+
+
+//! 8. Find the sum of digits of a number.
+
+
+const sumOfDigit = (num) => {
+    num = Math.abs(num);
+
+    let sum = 0;
+
+    while(num > 0){
+        let digit = num % 10;
+        sum += digit;
+        num = Math.floor(num / 10);
+    }
+
+    return sum;
+}
+
+console.log(sumOfDigit(12345));
+console.log(sumOfDigit(-45));
+console.log(sumOfDigit(7845));
+console.log(sumOfDigit(9045));
