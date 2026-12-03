@@ -188,7 +188,35 @@ const sumOfDigit = (num) => {
     return sum;
 }
 
-console.log(sumOfDigit(12345));
-console.log(sumOfDigit(-45));
-console.log(sumOfDigit(7845));
-console.log(sumOfDigit(9045));
+// console.log(sumOfDigit(12345));
+// console.log(sumOfDigit(-45));
+// console.log(sumOfDigit(7845));
+// console.log(sumOfDigit(9045));
+
+
+//! 9. Reverse a number.
+
+// without build in method
+
+// const reversNum = (num) => {
+//     let reversed = 0;
+
+//     while(num !== 0){
+//         let digit = num % 10;
+//         reversed = reversed * 10 + digit;
+//         num = Math.trunc(num / 10);
+//     }
+
+//     return reversed;
+// }
+
+// with build in method (string reverse)
+
+const reversNum = (num) => {
+    let reversed = String(Math.abs(num)).split('').reverse().join('');
+    return Math.sign(num) * Number(reversed);
+
+}
+
+// console.log(reversNum(-34));
+// console.log(reversNum(1234));
