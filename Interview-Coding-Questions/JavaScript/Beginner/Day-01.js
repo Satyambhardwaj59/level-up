@@ -244,7 +244,109 @@ const isArmstrong = (n) => {
     return sum === parseInt(num);
 }
 
-console.log(isArmstrong(153));
-console.log(isArmstrong(163));
-console.log(isArmstrong(9474));
-console.log(isArmstrong(5));
+// console.log(isArmstrong(153));
+// console.log(isArmstrong(163));
+// console.log(isArmstrong(9474));
+// console.log(isArmstrong(5));
+
+
+
+//!  9. Find GCD of two numbers.
+
+
+// brute-force approach.
+
+// const gcd = (a, b) => {
+    
+//     let result = Math.min(a, b);
+
+//     while(result > 0){
+//         if (a % result === 0 && b % result === 0) {
+//             return result;
+//         }
+//         result--
+//     }
+//  return 0;
+    
+// }
+
+
+//  Optimized approach (Euclidean Algorithm)
+
+const gcd = (a, b) => {
+    a = Math.abs(a)
+    b = Math.abs(b)
+
+    while(b !== 0){
+        let temp = b;
+        b = a % b;
+        a = temp;
+    }
+
+    return a;
+}
+
+
+// console.log(gcd(45, 25));
+// console.log(gcd(12, 18)); // 6
+// console.log(gcd(20, 30)); // 10
+// console.log(gcd(7, 13));  // 1
+
+
+//!  10. Find LCM of two numbers.
+
+// brute-force approach.
+
+// const findLCM = (a, b) => {
+//     let max = Math.max(a, b);
+//     let lcm = max;
+
+//     while((lcm % a !== 0) || (lcm % b !== 0)){
+//         lcm += max;
+//     }
+
+//     return lcm;
+// } 
+
+// GCD methods 
+
+const findLCM = (a, b) => {
+     let result = Math.max(a, b);
+
+     while(result > 0){
+        if (a % result === 0 && b % result === 0) {
+            break;
+        }
+        result--;
+     }
+
+    let lcm = (a * b) / result ;
+
+    return lcm;
+
+}
+
+// console.log(findLCM(6, 8))
+// console.log(findLCM(4, 10))
+
+
+//! LCM of an Array
+
+const arrLCM = (arr) => {
+    if (arr.length === 0) {
+        return 0;
+    }
+
+    let lcm = arr[0];
+
+    for(let i = 1; i < arr.length; i++){
+        lcm = findLCM(lcm, arr[i]);
+    }
+
+    return lcm;
+
+}
+
+console.log(arrLCM([4, 6, 8, 12]));
+console.log(arrLCM([2, 3, 5]));    // 30
+console.log(arrLCM([3, 6, 9]));    // 18
