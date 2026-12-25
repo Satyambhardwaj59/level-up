@@ -177,8 +177,246 @@ const secSmallest = (arr) => {
     return result.secMin === Infinity ? undefined : result.secMin;
 }
 
-console.log(secSmallest([2, 4, 62, 10, 32, 1])); // 2
-console.log(secSmallest([5, 5, 4, 3])) // 4
-console.log(secSmallest([10, 10, 10])) // und
-console.log(secSmallest([-10, -5, -20])) // -10
-console.log(secSmallest([1])) // und
+// console.log(secSmallest([2, 4, 62, 10, 32, 1])); // 2
+// console.log(secSmallest([5, 5, 4, 3])) // 4
+// console.log(secSmallest([10, 10, 10])) // und
+// console.log(secSmallest([-10, -5, -20])) // -10
+// console.log(secSmallest([1])) // und
+
+
+//!   25. Reverse an array without using reverse().  
+
+// const reverseArr = (arr) => {
+//     const newArr = [];
+
+//     for(let i = arr.length - 1; i >= 0; i--){
+//         newArr.push(arr[i]);
+//     }
+//     return newArr;
+// }
+
+// with two pointer
+
+function reverseArr (arr) {
+    let left = 0;
+    let right = arr.length - 1;
+
+    while(left < right){
+        [arr[left], arr[right]] = [arr[right], arr[left]];
+
+        left++;
+        right--;
+    }
+    return arr;
+}
+
+
+// with reduce 
+// const reverseArr = (arr) => {
+//     return arr.reduce((result, item) => {
+//         result.unshift(item);
+//         return result;
+//     }, [])
+// }
+
+// with reverse 
+// const reverseArr = (arr) => {
+//     return arr.reverse();
+// }
+
+// console.log(reverseArr([1, 2, 3, 4]));
+
+
+//!  26. Remove duplicate elements from an array.
+
+// loop
+
+// function uniqueItem (arr) {
+//     let result = [];
+//     for(let i = 0; i < arr.length; i++){
+//         if (!result.includes(arr[i])) {
+//             result.push(arr[i])
+//         }
+//     }
+//     return result;
+// }
+
+// using Set
+// const uniqueItem = (arr) => {
+//     let uniq = [...new Set(arr)];
+//     return uniq;
+// }
+
+// using filter
+// const uniqueItem =(arr) => {
+//     return arr.filter((item, index) => {
+//         return arr.indexOf(item) === index;
+//     })
+// }
+
+// using reduce 
+// const uniqueItem = (arr) => {
+//     return arr.reduce((result, item) => {
+//        if (!result.includes(item)) {
+//         result.push(item);
+//        }
+//        return result; 
+//     }, [])
+// }
+
+// console.log(uniqueItem([1, 2, 1, 2, 4, 3, 4]));
+
+
+//!  27. Find the sum of all array elements.
+
+// const sumOfArr = (arr) => {
+//     let sum = 0;
+
+//     for(let i = 0; i < arr.length; i++){
+//         sum += arr[i];
+//     }
+
+//     return sum;
+// }
+
+
+// using reduce
+const sumOfArr = (arr) => {
+    return arr.reduce((acc, curr) => acc + curr, 0)
+}
+
+// console.log(sumOfArr([1, 2, 3, 4]));
+
+
+//!   28. Find even and odd numbers from an array.
+
+// function findOddEven (arr) {
+//     let obj = {odd: 0, even: 0};
+
+//     for(let i = 0; i < arr.length; i++){
+//         if (arr[i] % 2 === 0) {
+//             obj.even++;
+//         } else {
+//             obj.odd++;
+//         }
+//     }
+
+//     return obj;
+// }
+
+// for .. of
+const findOddEven = (arr) => {
+    let result = {even: 0, odd: 0};
+    for(let item of arr){
+        if (item % 2 === 0) {
+            result.even++
+        } else result.odd++
+    }
+
+    return result;
+}
+
+// reduce
+// const findOddEven = (arr) => {
+//     return arr.reduce((obj, num) => {
+//         if (num % 2 === 0) {
+//             obj.even++;
+//         } else {
+//             obj.odd++;
+//         }
+//         return obj;
+//     }, {even: 0, odd: 0})
+// }
+
+// filter 
+// const findOddEven = (arr) => {
+//     return {
+//         even: arr.filter((item) => item % 2 === 0).length,
+//         odd: arr.filter((item) => item % 2 !== 0).length
+//     }
+// }
+
+// console.log(findOddEven([1, 2, 3, 4, 5]))
+
+
+//!   29. Move all zeros to the end.
+
+// const allZeroInEnd = (arr) => {
+//     let nonZero = [];
+//     let zero = [];
+
+//     for(let i = 0; i < arr.length; i++){
+//         if (arr[i] === 0) {
+//             zero.push(arr[i])
+//         } else {
+//             nonZero.push(arr[i])
+//         }
+//     }
+
+//     for(let i = 0; i< zero.length; i++){
+//         nonZero.push(zero[i]);
+//     }
+
+//     return nonZero;
+// }
+
+// two pointer 
+// function allZeroInEnd(arr){
+//     let index = 0;
+
+//     for(let i = 0; i < arr.length; i++){
+//         if (arr[i] !== 0) {
+//             [arr[index], arr[i]] = [arr[i], arr[index]]
+//             index++;
+//         }
+//     }
+//     return arr;
+// }
+
+// filter 
+const allZeroInEnd = (arr) => {
+    return [
+        ...arr.filter(item => item !== 0),
+        ...arr.filter(item => item === 0)
+    ]
+}
+
+// console.log(allZeroInEnd([1, 0, 2,0, 3, 0, 4, 5]));
+
+
+//!   30. Find the missing number in an array from 1 to n.
+
+// const findMissNumber = (arr) => {
+//     let n = arr.length + 1;
+//     let sum = (n * (n+ 1))/ 2;
+
+//     let actualSum = 0;
+
+//     for(let i = 0; i< arr.length; i++){
+//         actualSum += arr[i];
+//     }
+
+//     return result = sum - actualSum;
+
+// }
+
+function findMissNumber(arr){
+    let n = arr.length + 1;
+
+    for(let i = 1; i < n; i++){
+        let found = false
+
+        for(let j = 0; j < arr.length; j++){
+            if (arr[j] === i) {
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            return i;
+        }
+    }
+}
+
+console.log(findMissNumber([1, 2, 4, 5]))
